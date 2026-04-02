@@ -1,23 +1,79 @@
 extends defaults/layout.pug
 include defaults/mixins.pug
+
 block content
-    .container
-        .card__preview
-            .card__preview--number XXXX XXXX XXXX XXXX
-            .card__preview--holder Jan Kowalski
-        form.card__form
-            input.card__form--input(type="text" placeholder="Card number")
-            label(for="card__form--select")
-            select#card__form--select
-                option 01
-                option 02
-                option 03
-                option 04
-                option 05
-                option 06
-                option 07
-                option 08
-                option 09
-                option 10
-                option 11
-                option 12
+    .block.card-container
+        .card-preview
+            .card-preview__inner
+                .card-preview__front
+                    img.card-preview__bg(src="/images/background.jpg" alt="Card background")
+
+                    .card-preview__content
+                        .card-preview__top
+                            img.card-preview__chip(src="/images/chip.png" alt="Chip")
+
+                            .card-preview__brand-wrapper.brand-animated.show-visa
+                                img.card-preview__brand.brand--visa(src="/images/visa.png" alt="Visa")
+                                img.card-preview__brand.brand--mastercard(src="/images/mastercard.png" alt="Mastercard")
+                        .card-preview__number#number XXXX XXXX XXXX XXXX
+
+                        .card-preview__bottom
+                            .card-preview__holder
+                                span.card-preview__label Card Holder
+                                span#holder FULL NAME
+
+                            .card-preview__expiry
+                                span.card-preview__label Expires
+                                span
+                                    span#month MM
+                                    | /
+                                    span#year YY
+
+                .card-preview__back
+                    .card-preview__stripe
+                    .card-preview__cvv-box
+                        span CVV
+                        span#cvv 
+
+        .card-form-wrapper
+            form.card-form
+                .card-form__group
+                    label(for="text") Card Number
+                    input.card-form__input#text(type="text" maxlength="16" inputmode="numeric")
+
+                    label(for="name") Card Name
+                    input.card-form__input#name(type="text")
+                
+                .card-form__row
+                    .card-form__col
+                        label(for="monthInput") Expiration Date
+                        select.card-form__select#monthInput
+                            option(value="") Month
+                            option 01
+                            option 02
+                            option 03
+                            option 04
+                            option 05
+                            option 06
+                            option 07
+                            option 08
+                            option 09
+                            option 10
+                            option 11
+                            option 12
+
+                    .card-form__col
+                        label(for="yearInput") 
+                        select.card-form__select#yearInput
+                            option(value="") Year
+                            option 26
+                            option 27
+                            option 28
+                            option 29
+                            option 30
+
+                    .card-form__col
+                        label(for="cvvInput") CVV
+                        input.card-form__input#cvvInput(type="text" maxlength="3" inputmode="numeric")
+
+                button.card-form__submit(type="submit") Submit

@@ -1,0 +1,442 @@
+* {
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #e8f0ff;
+}
+
+html {
+  background-color: #e8f0ff;
+}
+
+.card-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 2rem;
+  position: relative;
+  min-height: 100vh;
+}
+
+.card-preview {
+  width: 350px;
+  height: 200px;
+  perspective: 1000px;
+  margin-bottom: -50px;
+  position: absolute;
+  top: 70px;
+  z-index: 5;
+  transform: translateY(-50px);
+  transition: transform 0.3s ease;
+
+  &__inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s ease;
+  }
+
+  &.is-flipped &__inner {
+    transform: rotateY(180deg);
+  }
+
+  &__front,
+  &__back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 16px;
+    backface-visibility: hidden;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+  }
+
+  &__back {
+    transform: rotateY(180deg);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    background-image: url("/images/background.jpg");
+    background-size: cover;
+    background-position: center;
+  }
+
+  &__stripe {
+    width: 100%;
+    height: 40px;
+    background: #000;
+    margin-top: 0.5rem;
+    margin-bottom: 0.75rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  &__cvv-box {
+    background: #fff;
+    padding: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    margin-top: auto;
+    margin-bottom: 3rem;
+    min-height: 2.2rem;
+    max-height: 2.2rem;
+    justify-content: center;
+    overflow: visible;
+    font-family: monospace;
+    position: relative;
+    z-index: 2;
+    min-width: 100px;
+    padding-top: 1rem;
+  }
+
+  &__cvv-box span {
+    display: block;
+  }
+
+  &__cvv-box span:first-child {
+    position: absolute;
+    top: -0.9rem;
+    right: 0.3rem;
+    font-size: 0.65rem;
+    opacity: 0.85;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    background: transparent;
+    color: #fff;
+  }
+
+  @media (max-width: 500px) {
+    &__cvv-box span:first-child {
+      top: -0.8rem;
+      right: 0.2rem;
+      font-size: 0.7rem;
+    }
+
+    &__cvv-box {
+      padding-top: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+  }
+
+  &__cvv-box span#cvv {
+    color: #111;
+    padding: 0.35rem 0.45rem;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+
+  &__bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    top: 0;
+    left: 0;
+  }
+
+  &__content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #fff;
+  }
+
+  &__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__chip {
+    width: 50px;
+  }
+
+  &__brand {
+    width: 70px;
+    height: 40px;
+    object-fit: contain;
+    display: block;
+  }
+
+  &__brand-wrapper {
+    position: relative;
+    width: 70px;
+    height: 40px;
+
+    &.brand-animated {
+      .card-preview__brand {
+        position: absolute;
+        top: 0;
+        right: 0;
+        opacity: 0;
+        transition: opacity 1s ease;
+      }
+
+      &.show-visa .brand--visa {
+        opacity: 1;
+      }
+
+      &.show-mastercard .brand--mastercard {
+        opacity: 1;
+      }
+    }
+  }
+
+  &__number {
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    text-align: center;
+    margin-top: 1rem;
+    padding: 4px;
+
+    &.active {
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+  }
+
+  &__bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  &__holder {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.75rem;
+    width: 230px;
+    padding: 4px;
+
+    &.active {
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+  }
+
+  &__expiry {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.75rem;
+    padding: 4px;
+
+    &.active {
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+  }
+
+  &__label {
+    opacity: 0.7;
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+}
+
+.card-form-wrapper {
+  width: 520px;
+  background-color: #fff;
+  border-radius: 1rem;
+  padding: 3rem 2rem 2rem;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  margin-top: 80px;
+  position: relative;
+  z-index: 1;
+}
+
+.card-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: 0rem;
+    margin-top: 5rem;
+
+    label {
+      font-size: 0.7rem;
+      margin-bottom: 0.5rem;
+      color: #333;
+      font-weight: 500;
+    }
+  }
+
+  &__row {
+    display: flex;
+    gap: 1rem;
+    width: 100%;
+  }
+
+  &__label-expiration {
+    font-size: 0.7rem;
+    margin-bottom: 0.5rem;
+    color: #333;
+    font-weight: 500;
+    display: block;
+  }
+
+  &__col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+
+    label {
+      font-size: 0.7rem;
+      margin-bottom: 0.5rem;
+      color: #333;
+      font-weight: 500;
+      min-height: 1.3rem;
+    }
+  }
+
+  &__input,
+  &__select {
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    width: 100%;
+    margin-bottom: 1.5rem;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  &__input:focus,
+  &__select:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    outline: none;
+  }
+
+  &__select {
+    option:first-child {
+      color: #999;
+    }
+
+    option {
+      color: #333;
+    }
+  }
+
+  &__submit {
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    background-color: #0077ff;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+
+    &:hover {
+      background-color: #005fcc;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .card-preview {
+    width: 300px;
+    height: 180px;
+
+    &__number {
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  .card-form-wrapper {
+    width: 90%;
+    padding: 2.5rem 1.5rem 1.5rem;
+    margin-top: 150px;
+  }
+
+  .card-form {
+    &__group {
+      margin-top: 4rem;
+    }
+
+    &__row {
+      gap: 0.75rem;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .card-container {
+    padding: 1rem;
+  }
+
+  .card-form-wrapper {
+    width: 100%;
+    padding: 2rem 1rem 1.5rem;
+    margin-top: 130px;
+    border-radius: 0.75rem;
+  }
+
+  .card-form {
+    gap: 1rem;
+
+    &__group {
+      margin-top: 3rem;
+    }
+
+    &__row {
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    &__input,
+    &__select {
+      font-size: 0.9rem;
+      padding: 0.6rem;
+    }
+
+    &__submit {
+      padding: 0.65rem;
+      font-size: 0.9rem;
+    }
+  }
+
+  .card-preview {
+    width: 280px;
+    height: 160px;
+
+    &__number {
+      font-size: 0.8rem;
+      letter-spacing: 0.5px;
+    }
+
+    &__chip {
+      width: 35px;
+    }
+
+    &__brand {
+      width: 50px;
+    }
+  }
+}
