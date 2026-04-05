@@ -6,15 +6,16 @@ block content
         .card-preview
             .card-preview__inner
                 .card-preview__front
-                    img.card-preview__bg(src="/images/background.jpg" alt="Card background")
+                    +addPicture("background.jpg", "card-preview__bg", "Card background")
 
                     .card-preview__content
                         .card-preview__top
-                            img.card-preview__chip(src="/images/chip.png" alt="Chip")
+                            +addPicture("chip.png", "card-preview__chip", "Chip")
 
                             .card-preview__brand-wrapper.brand-animated.show-visa
-                                img.card-preview__brand.brand--visa(src="/images/visa.png" alt="Visa")
-                                img.card-preview__brand.brand--mastercard(src="/images/mastercard.png" alt="Mastercard")
+                                +addPicture("visa.png", "card-preview__brand brand--visa", "Visa")
+                                +addPicture("mastercard.png", "card-preview__brand brand--mastercard", "Mastercard")
+
                         .card-preview__number#number XXXX XXXX XXXX XXXX
 
                         .card-preview__bottom

@@ -1,3 +1,12 @@
+/**
+ * Inicjalizuje logikę formularza karty płatniczej.
+ * Odpowiada za:
+ * - aktualizację podglądu karty
+ * - formatowanie numeru karty
+ * - obsługę focus/blur
+ * - animację logo oraz odwracanie karty (CVV)
+ */
+
 export default function () {
   const number = document.querySelector("#number");
   const holder = document.querySelector("#holder");
@@ -14,42 +23,67 @@ export default function () {
   const card = document.querySelector(".card-preview");
   const brandWrapper = document.querySelector(".card-preview__brand-wrapper");
 
-  if (
-    !number ||
-    !holder ||
-    !month ||
-    !year ||
-    !cvv ||
-    !inputNumber ||
-    !inputHolder ||
-    !inputMonth ||
-    !inputYear ||
-    !inputCvv ||
-    !card ||
-    !brandWrapper
-  ) {
+  const missingElements = [];
+
+  if (!number) missingElements.push("#number");
+  if (!holder) missingElements.push("#holder");
+  if (!month) missingElements.push("#month");
+  if (!year) missingElements.push("#year");
+  if (!cvv) missingElements.push("#cvv");
+  if (!inputNumber) missingElements.push("#text");
+  if (!inputHolder) missingElements.push("#name");
+  if (!inputMonth) missingElements.push("#monthInput");
+  if (!inputYear) missingElements.push("#yearInput");
+  if (!inputCvv) missingElements.push("#cvvInput");
+  if (!card) missingElements.push(".card-preview");
+  if (!brandWrapper) missingElements.push(".card-preview__brand-wrapper");
+
+  if (missingElements.length) {
+    console.error("Brakujące elementy DOM:", missingElements);
+
+    const errorMessage = document.createElement("div");
+    errorMessage.textContent =
+      "Błąd: formularz nie został poprawnie załadowany.";
+    errorMessage.style.color = "red";
+
+    document.body.prepend(errorMessage);
+
     return;
   }
-
+  /**
+   * Formatuje numer karty do postaci XXXX XXXX XXXX XXXX.
+   * Usuwa wszystkie znaki nienumeryczne i ogranicza długość do 16 cyfr.
+   * Brakujące znaki uzupełnia symbolem '#'.
+   *
+   * @param {string} value - Wartość wpisana przez użytkownika
+   * @returns {string} Sformatowany numer karty
+   */
   function formatCardNumber(value) {
     let val = value.replace(/\D/g, "").slice(0, 16);
     val = val + "#".repeat(16 - val.length);
     return val.replace(/(.{4})/g, "$1 ").trim();
   }
-
+  /**
+   * Dodaje i usuwa klasę 'active' na wskazanym elemencie
+   * w zależności od focus/blur na inpucie.
+   *
+   * @param {HTMLElement} input - Pole input
+   * @param {HTMLElement} target - Element, który ma dostać klasę 'active'
+   */
   function bindFocusClass(input, target) {
     input.addEventListener("focus", () => {
-      target.classList.add("active");
+      target.classList.add("card-preview__number--active");
     });
 
     input.addEventListener("blur", () => {
-      target.classList.remove("active");
+      target.classList.remove("card-preview__number--active");
     });
   }
 
   number.textContent = "#### #### #### ####";
 
   let isVisa = true;
+  // Przełączanie logo karty co 5 sekund
 
   setInterval(() => {
     isVisa = !isVisa;
@@ -57,6 +91,7 @@ export default function () {
     brandWrapper.classList.toggle("show-visa", isVisa);
     brandWrapper.classList.toggle("show-mastercard", !isVisa);
   }, 5000);
+  // Aktualizacja numeru karty w podglądzie
 
   inputNumber.addEventListener("input", (e) => {
     number.textContent = formatCardNumber(e.target.value);

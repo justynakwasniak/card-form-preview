@@ -12,7 +12,7 @@ body {
 html {
   background-color: #e8f0ff;
 }
-
+//layout
 .card-container {
   display: flex;
   flex-direction: column;
@@ -21,7 +21,7 @@ html {
   position: relative;
   min-height: 100vh;
 }
-
+// card preview block
 .card-preview {
   width: 350px;
   height: 200px;
@@ -202,7 +202,7 @@ html {
     margin-top: 1rem;
     padding: 4px;
 
-    &.active {
+    &--active {
       outline: 2px solid #fff;
       outline-offset: 2px;
       border-radius: 4px;
@@ -222,7 +222,7 @@ html {
     width: 230px;
     padding: 4px;
 
-    &.active {
+    &--active {
       outline: 2px solid #fff;
       outline-offset: 2px;
       border-radius: 4px;
@@ -235,7 +235,7 @@ html {
     font-size: 0.75rem;
     padding: 4px;
 
-    &.active {
+    &--active {
       outline: 2px solid #fff;
       outline-offset: 2px;
       border-radius: 4px;
@@ -249,7 +249,7 @@ html {
     margin-bottom: 2px;
   }
 }
-
+//card form block 
 .card-form-wrapper {
   width: 520px;
   background-color: #fff;
@@ -354,7 +354,7 @@ html {
     }
   }
 }
-
+// responsive adjustments
 @media (max-width: 768px) {
   .card-preview {
     width: 300px;
